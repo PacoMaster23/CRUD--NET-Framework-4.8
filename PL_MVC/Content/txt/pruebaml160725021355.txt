@@ -1,0 +1,2 @@
+  UserName |Nombre | Apellido Paterno| Apellido Materno| Email| Password|  Sexo | Teléfono | Celular|FechaNacimiento | CURP | IdRol
+ Bnft|Benito|Martinez|Ocasio|bmartinez01@gmail.com|123|M|5582031776|5582031776|19-04-2002|BABF020419HMCTRRA2|2

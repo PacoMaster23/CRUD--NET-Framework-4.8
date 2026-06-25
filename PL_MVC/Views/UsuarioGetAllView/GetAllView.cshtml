@@ -1,0 +1,136 @@
+﻿@model ML.Usuario
+
+@{
+    ViewBag.Title = "GetAllView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>GetAllView</h2>
+
+<div id="tableView" class="table-responsive">
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Eliminar</th>
+                <th>Editar</th>
+                <th>Id</th>
+                <th>Usuario</th>
+                <th>Nombre</th>
+                <th>Apellido Paterno</th>
+                <th>Apellido Materno</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Sexo</th>
+                <th>Teléfono</th>
+                <th>Celular</th>
+                <th>CURP</th>
+                <th>IdRol</th>
+                <th>Nombre Rol</th>
+                <th>IdDireccion</th>
+                <th>Calle</th>
+                <th>Numero Interior</th>
+                <th>Numero Exterior</th>
+                <th>Id Colonia</th>
+                <th>Nombre de Colonia</th>
+                <th>IdMunicipio</th>
+                <th>Nombre Municipio</th>
+                <th>IdEstado</th>
+                <th>Nombre del Estado</th>
+                <th>Imagen</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (ML.Usuario usuario in Model.Usuarios)
+            {
+                <tr>
+                    <td>
+
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="switchGet" onchange="switchBool(this, @usuario.IdUsuario)">
+                        </div>
+
+
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Delete", "Usuario", new { IdUsuario = usuario.IdUsuario})" onclick="return confirm('Estas seguro de eliminar este Usuario?')" class="btn btn-sm btn-danger me-1">
+                            <i class="bi bi-person-x-fill"></i> Delete
+                        </a>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Form", "Usuario", new { IdUsuario = usuario.IdUsuario})" class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pen-fill"></i> Edit
+
+                        </a>
+                    </td>
+                    <td>@usuario.IdUsuario</td>
+                    <td>@usuario.UserName</td>
+                    <td>@usuario.Nombre</td>
+                    <td>@usuario.ApellidoPaterno</td>
+                    <td>@usuario.ApellidoMaterno</td>
+                    <td>@usuario.Email</td>
+                    <td>@usuario.Password</td>
+                    <td>@usuario.Sexo</td>
+                    <td>@usuario.Telefono</td>
+                    <td>@usuario.Celular</td>
+                    <td>@usuario.CURP</td>
+                    <td>@usuario.Rol.IdRol</td>
+                    <td>@usuario.Rol.Nombre</td>
+                    <td>@usuario.Direccion.IdDireccion </td>
+                    <td>@usuario.Direccion.Calle</td>
+                    <td>@usuario.Direccion.NumeroInterior</td>
+                    <td>@usuario.Direccion.NumeroExterior</td>
+                    <td>@usuario.Direccion.Colonia.IdColonia</td>
+                    <td>@usuario.Direccion.Colonia.Nombre</td>
+                    <td>@usuario.Direccion.Colonia.Municipio.IdMunicipio</td>
+                    <td>@usuario.Direccion.Colonia.Municipio.Nombre</td>
+                    <td>@usuario.Direccion.Colonia.Municipio.Estado.IdEstado</td>
+                    <td>@usuario.Direccion.Colonia.Municipio.Estado.Nombre </td>
+
+
+
+                    @if (usuario.Imagen != null)
+                    {
+                        <td>
+                            <img height="100" width="100" src="data:image/*;base64, @Convert.ToBase64String(usuario.Imagen)" />
+                        </td>
+
+                    }
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+<script>
+
+    function switchBool(input, IdUsuario) {
+
+        var Status = $(input).is(":checked")
+        console.log(Status)
+
+        $.ajax({
+            url: '@Url.Action("SwitchChange")',
+            dataType: 'json',
+            method: 'POST',
+            data: { IdUsuario, Status: Status },
+            success: function (resultSwitch) {
+                console(resultSwitch)
+
+            },
+            error: function (e) {
+               //console.log(e)
+            }
+        })
+    }
+
+</script>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="abb18d37ac1b45c1a5347121d06a45e4" Name="Diagram1" ZoomLevel="69">
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Colonia" Width="1.5" PointX="6.25" PointY="3.375" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Estado" Width="1.5" PointX="2.625" PointY="0.5" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Municipio" Width="1.5" PointX="5.875" PointY="0.75" />
+        <AssociationConnector Association="FBatallaProgramacionNCapasModel.FK__Colonia__IdMunic__7E37BEF6" />
+        <AssociationConnector Association="FBatallaProgramacionNCapasModel.FK__Municipio__IdEst__03F0984C" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Rol" Width="1.5" PointX="1.25" PointY="5.875" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Direccion" Width="1.5" PointX="3.75" PointY="4.625" />
+        <AssociationConnector Association="FBatallaProgramacionNCapasModel.FK__Direccion__IdCol__160F4887" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.Usuario" Width="1.5" PointX="0.5" PointY="0.875" />
+        <AssociationConnector Association="FBatallaProgramacionNCapasModel.FK__Direccion__IdUsu__17036CC0" />
+        <AssociationConnector Association="FBatallaProgramacionNCapasModel.FK__Usuario__IdRol__60A75C0F" />
+        <EntityTypeShape EntityType="FBatallaProgramacionNCapasModel.UsuarioGetAllvw" Width="2.75" PointX="6.375" PointY="6.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,418 @@
+﻿@model ML.Usuario
+@{
+    ViewBag.Title = "GetAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+
+}
+
+
+
+<div class="container">
+    <div class="row">
+
+        <div class="col-md-12" id="tituloGetAll">
+            <h3>Get All</h3>
+            <hr />
+
+
+        </div>
+
+        <div class="row ">
+            <div class="col-4 mb-4">
+                <h3>BUSCA UN USUARIO</h3>
+            </div>
+            <div class="col-2 text-end">
+                <button type="button" id="mostrarInterfaz" class="btn btn-primary" onclick="MenuBuscar()"> <i class="bi bi-search"> BUSCAR </i></button>
+            </div>
+
+
+            <div class="col-md-4">
+                <h3>CARGA MASIVA</h3>
+            </div>
+            <div class="col-2 text-end">
+
+                <button type="button" id="mostrarInterfaz" class="btn btn-secondary" onclick="MenuCargaMasiva()"> <i class="bi bi-clipboard-data-fill"> CARGA MASIVA </i></button>
+
+            </div>
+
+        </div>
+
+
+        @using (Html.BeginForm("GetAll", "Usuario", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="row" id="buscarInterface" style="display: none;">
+
+                <div class="col-3">
+
+                    @Html.HiddenFor(model => model.IdUsuario)
+
+                    <div class="input-group input-group-sm mb-3">
+                        @Html.LabelFor(model => model.Nombre, new { @class = "input-group-text" })
+                        @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="input-group input-group-sm mb-3">
+                        @Html.LabelFor(model => model.ApellidoPaterno, new { @class = "input-group-text" })
+                        @Html.TextBoxFor(model => model.ApellidoPaterno, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="input-group input-group-sm mb-3">
+                        @Html.LabelFor(model => model.ApellidoMaterno, new { @class = "input-group-text" })
+                        @Html.TextBoxFor(model => model.ApellidoMaterno, new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+                @if (Model.Rol.IdRol != 0)
+                {
+
+                    <div class="col-2">
+                        @Html.DropDownListFor(model => model.Rol.IdRol, new SelectList(Model.Rol.Roles, "IdRol", "Nombre"),
+                        "seleccione un Rol", new { @class = "form-control", @id = "ddlRol" })
+                    </div>
+                }
+                else
+                {
+
+                    <div class="col-2">
+                        @Html.DropDownListFor(model => model.Rol.IdRol, new SelectList(Model.Rol.Roles, "IdRol", "Nombre"),
+                        "seleccione un Rol", new { @class = "form-control", @id = "ddlRol" })
+                    </div>
+                }
+
+
+
+                <div class="col-1">
+                    <button type="submit" class="btn btn-info">Buscar</button>
+                </div>
+
+            </div>
+
+
+
+
+            <div class="row mb-3" id="CargaMasiva" style="display: none;">
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="radioDefault" value="txt">
+                        <label class="form-check-label" for="radioDefault1">
+                            TXT
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-5">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="radioDefault" value="excel" checked>
+                        <label class="form-check-label" for="radioDefault2">
+                            EXCEL
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group mb-3">
+                    <input type="file" class="form-control" id="inputGroupFile02" name="inputFile" onchange="CargarArchivo(event)">
+                    <label class="input-group-text" for="inputGroupFile02">Upload</label>
+
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-warning me-md-2" type="submit" id="btn-validar" disabled> <i class="bi bi-search"> Validar </i></button>
+
+
+                        @if (Session["rutaTxt"] != null)
+                        {
+                            <a href="@Url.Action("GuardarUsuario", "Usuario" @*new { nombreArchivo = nombreArchivo }*@)" class="btn btn-primary"> <i class="bi bi-upload"> Cargar</i></a>
+
+                            //Session.Abandon();
+                            //Session["rutaTxt"] = null;
+
+                        }
+
+
+
+                        @*@{
+                                var ruta = Session["RutaErrores"] as string;
+                                var nombreArchivo = !string.IsNullOrEmpty(ruta) ? System.IO.Path.GetFileName(ruta) : null;
+
+                            }*@
+
+
+                        @if (Session["RutaErrores"] != null)
+                        {
+
+
+                            <a href="@Url.Action("DescargarArchivo", "Usuario" @*new { nombreArchivo = nombreArchivo }*@)" class="btn btn-success"> <i class="bi bi-download"> Descargar </i></a>
+
+                            //Session.Abandon();
+                            //Session["RutaErrores"] = null;
+
+
+                        }
+
+
+                    </div>
+
+                </div>
+
+
+                <hr />
+                <div class="container">
+                    <div class="row">
+
+                        @Html.Partial("_Errores")
+
+                    </div>
+                </div>
+
+
+
+            </div>
+        }
+
+
+
+
+
+
+
+
+
+
+        <div class="row" id="rowAdd">
+            <div class="col-6">
+                <h1>Agrega un Nuevo Usuario</h1>
+            </div>
+
+            <div class="col-6 text-end ">
+                <a href="@Url.Action("Form", "Usuario")" class="btn btn-success">
+                    <i class="bi bi-person-plus"></i>
+                    AddUser
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<br />
+
+@if (Model.Usuarios != null)
+{
+
+    <div id="tableView" class="table-responsive">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Status</th>
+                    <th>Eliminar</th>
+                    <th>Editar</th>
+                    <th>Imagen</th>
+                    <th>Fecha</th>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Apellido Paterno</th>
+                    <th>Apellido Materno</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Sexo</th>
+                    <th>Teléfono</th>
+                    <th>Celular</th>
+                    <th>CURP</th>
+                    <th>IdRol</th>
+                    <th>Nombre Rol</th>
+                    <th>Calle</th>
+                    <th>Numero Interior</th>
+                    <th>Numero Exterior</th>
+                    <th>Nombre de Colonia</th>
+                    <th>Nombre Municipio</th>
+                    <th>Nombre del Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ML.Usuario usuario in Model.Usuarios)
+                {
+                    <tr>
+                        <td>@usuario.IdUsuario</td>
+                        <td>
+
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="switchGet" onchange="switchBool(this, @usuario.IdUsuario)">
+                            </div>
+
+
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Delete", "Usuario", new { IdUsuario = usuario.IdUsuario})" onclick="return confirm('Estas seguro de eliminar este Usuario?')" class="btn btn-sm btn-danger me-1">
+                                <i class="bi bi-person-x-fill"></i> Delete
+                            </a>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Form", "Usuario", new { IdUsuario = usuario.IdUsuario})" class="btn btn-sm btn-warning me-1">
+                                <i class="bi bi-pen-fill"></i> Edit
+
+                            </a>
+
+                        </td> @if (usuario.Imagen != null)
+                        {
+                            <td>
+                                <img height="100" width="100" src="data:image/*;base64, @Convert.ToBase64String(usuario.Imagen)" />
+                            </td>
+
+                        }
+                        else
+                        {
+                            <td>
+                                <img height="100" width="100" src="@Url.Content("~/Content/img/predeterminda.png")" />
+                            </td>
+                        }
+                        <td>@usuario.FechaNacimiento</td>
+                        <td>@usuario.UserName</td>
+                        <td>@usuario.Nombre</td>
+                        <td>@usuario.ApellidoPaterno</td>
+                        <td>@usuario.ApellidoMaterno</td>
+                        <td>@usuario.Email</td>
+                        <td>@usuario.Password</td>
+                        <td>@usuario.Sexo</td>
+                        <td>@usuario.Telefono</td>
+                        <td>@usuario.Celular</td>
+                        <td>@usuario.CURP</td>
+                        <td>@usuario.Rol.IdRol</td>
+                        <td>@usuario.Rol.Nombre</td>
+                        <td>@usuario.Direccion.Calle</td>
+                        <td>@usuario.Direccion.NumeroInterior</td>
+                        <td>@usuario.Direccion.NumeroExterior</td>
+                        <td>@usuario.Direccion.Colonia.Nombre</td>
+                        <td>@usuario.Direccion.Colonia.Municipio.Nombre</td>
+                        <td>@usuario.Direccion.Colonia.Municipio.Estado.Nombre</td>
+
+
+
+
+
+                    </tr>
+                }
+
+
+
+            </tbody>
+        </table>
+    </div>
+}
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+<script>
+
+    function switchBool(input, IdUsuario) {
+
+        var Status = $(input).is(":checked")
+        console.log(Status)
+
+        $.ajax({
+            url: '@Url.Action("SwitchChange")',
+            dataType: 'json',
+            method: 'POST',
+            data: { IdUsuario, Status: Status },
+            success: function (resultSwitch) {
+                console(resultSwitch)
+
+            },
+            error: function (e) {
+               //console.log(e)
+            }
+        })
+    }
+
+    function MenuBuscar() {
+
+        $('#buscarInterface').slideToggle();
+
+
+    }
+
+
+    function MenuCargaMasiva() {
+
+        $('#CargaMasiva').slideToggle();
+
+    }
+
+
+    function Reintentar() {
+        $('.alert-danger').slideUp();
+        $('#buscarInterface').removeClass('d-none').slideDown();
+    }
+
+
+
+    var CargarArchivo = function (input) {
+
+        var file = input.target.files[0];
+
+        if (!Validar(file.name)) {
+            fileName.value = "";
+
+            return 0;
+
+        }
+
+
+        $('#btn-validar').prop('disabled', false);
+
+
+    }
+
+
+
+
+    function Validar(fileName) {
+
+
+        let extensions = [];
+
+
+        if (fileName == null) {
+            alert("No se subio tu archivo")
+            return false;
+        }
+
+        let fileExtensions = fileName.split('.').pop().toLowerCase();
+
+        let tipoRadio = $('input[name = "radioDefault"]:checked').val();
+
+
+        if (tipoRadio === "txt") {
+            extensions = ["txt"];
+        } else if (tipoRadio === "excel") {
+            extensions = ["xlsx"]
+        } else {
+            aler("Selecciona un tipo de archivo valido (txt o excel)");
+        }
+
+
+
+        if (!extensions.includes(fileExtensions)) {
+            alert("No es un archivo valido");
+            $("#inputGroupFile02").val("");
+            $('#btn-validar').prop('disabled', true);
+
+            return false;
+        }
+        return true;
+    }
+
+
+
+</script>

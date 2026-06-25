@@ -1,0 +1,75 @@
+﻿@{
+    int correctos = 1;
+    int errores = 1;
+
+
+}
+
+
+@if (ViewBag.Errores != null && ViewBag.Errores.Count > 0)
+{
+    <table class=" table table-danger">
+
+        <thead>
+
+            <tr>
+                <th>No.</th>
+                <th>Error</th>
+                <th>Check</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (string error in ViewBag.Errores)
+            {
+
+                <tr>
+                    <td> @errores</td>
+                    <td> @error</td>
+                    <td> <i class="bi bi-x"></i> </td>
+                </tr>
+
+                errores++;
+            }
+
+
+        </tbody>
+
+
+    </table>
+}
+
+
+@if (ViewBag.Correctos != null )
+{
+    <table class=" table table-success">
+
+        <thead>
+
+            <tr>
+                <th>No.</th>
+                <th>Registro</th>
+                <th>Check</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (string correcto in (List<string>)ViewBag.Correctos)
+            {
+
+                <tr>
+                    <td> @correctos</td>
+                    <td> @correcto</td>
+                    <td> <i class="bi bi-check2"></i> </td>
+                </tr>
+
+                correctos++;
+            }
+
+
+
+        </tbody>
+
+
+    </table>
+    
+}
+

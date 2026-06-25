@@ -1,0 +1,5 @@
+  UserName |Nombre | Apellido Paterno| Apellido Materno| Email| Password|  Sexo | Teléfono | Celular | CURP | IdRol
+ pruebatxt1|Francisco|Batalla|Barrios|francisco@gmail.com|123|M|5582031776|5582031776|BABF020419HMCTRRA2|2
+ pruebatxt2|Angel|Garcia|Cruz|angel@gmail.com|123|M|5582031776|55820317765|HCKH401016MZSEMU42|2
+ pruebatxt3|Nestor|Garcia|Martinez|nstor@gmail.com|123|M|5582031776|55820317765|MNNC460622HGTTET87|2
+ pruebatxt4|Araceli|Miranda|Robledo|chely@gmail.com|123|F|5582031776|55820317765|FFSB790127HMCKWB26|2

@@ -1,0 +1,892 @@
+﻿@model ML.Usuario
+
+@{
+
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+
+<link href="~/Content/jquery-ui.css" />
+<link href="~/Content/jquery-ui.min.css" />
+
+<div class="container">
+    <h2>Formulario</h2>
+    <hr />
+
+
+
+    @using (Html.BeginForm("Form", "Usuario", FormMethod.Post, new
+    {
+        enctype = "multipart/form-data"
+        //novalidate = "novalidate"
+    }))
+    {
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="container my-4">
+
+
+
+            <div class="row g-3">
+                <div>
+                    @Html.HiddenFor(model => model.IdUsuario)
+                </div>
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.UserName, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", required = "required", @id = "txtUsername", onkeypress = "return validarLetrasyNumeros(this,event)", onblur = "validarLetrasyNumeros(this, event)" })
+                    @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text text-danger" })
+                    <div class="invalid-feedback">
+                        Por favor escoje un UserName unico y sin espacios.
+                    </div>
+                    <div class="valid-feedback">
+                        Correcto!
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Nombre, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", required = "required", value = "", @id = "txtNombre", onkeypress = " validaLetrasConASCII(this,event)", onblur = "validarLetras(this, event)" })
+                    @Html.ValidationMessageFor(model => model.Nombre, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Solo se aceptan letras.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.ApellidoPaterno, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.ApellidoPaterno, new { @class = "form-control", required = "required", value = "", onkeypress = "return validarLetras(this,event)", onblur = "validarLetras(this, event)" })
+                    @Html.ValidationMessageFor(model => model.ApellidoPaterno, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Solo se aceptan letras.
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.ApellidoMaterno, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.ApellidoMaterno, new { @class = "form-control", required = "required", onkeypress = "return validarLetras(this,event)", onblur = "validarLetras(this, event)" })
+                    @Html.ValidationMessageFor(model => model.ApellidoMaterno, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Solo se aceptan letras.
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Email, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "Email@example.com", @id = "inputEmail", required = "required", onblur = "validarEmail(this, event)" })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        No es un correo Valido!
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Email, "Confirme su Email", new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", placeholder = "Email@example.com", required = "required", @id = "inputConfirmEmail", onblur = "ValidarMismoEmail(this, event)" })
+                    @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        Perfecto, tus Correos coinciden!
+                    </div>
+                    <div class="invalid-feedback">
+                        Email invalido, vuelve a intentarlo:(
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Password, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Password, new { @class = "form-control", required = "required", @id = "inputPassword", type = "password", onblur = "validarPassword(this,event)" })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        No se permimten espacios y tu contraseña debe tener una longitud de entre 8 y 10 caracteres
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Password, "Confirme su Password", new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Password, new { @class = "form-control", required = "required", type = "password", @id = "inputConfirmPassword", onblur = "validarPassword(this,event)" })
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        Perfecto, tus contraseñas coinciden!
+                    </div>
+                    <div class="invalid-feedback">
+                        Tus contraseñas con coinciden,intentalo de nuevo.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Sexo, new { @class = "form-label" }) <br />
+                    @Html.RadioButtonFor(model => model.Sexo, "H", new { @class = "form-check-input", required = "required" })
+                    <label> H</label>
+                    @Html.RadioButtonFor(model => model.Sexo, "M", new { @class = "form-check-input", required = "required" })
+                    <label> M </label>
+
+
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Telefono, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", required = "required", @id = "txtTelefono", onblur = "ValidarTelefono(this,event)" })
+                    @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Solo se aceptan Numeros.
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Celular, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Celular, new { @class = "form-control", onkeypress = "validaLNumerosConASCII(this, event)" })
+                    @Html.ValidationMessageFor(model => model.Celular, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Solo se aceptan Numeros.
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.FechaNacimiento, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", @id = "fecha", @readonly = "true" })
+                    <div class="valid-feedback">
+                        Correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Fecha Invalida, intenta de nuevo!
+                    </div>
+
+                </div>
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.CURP, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.CURP, new { @class = "form-control", onblur = "ValidarCURP(this,event)", @id = "inputCURP" })
+                    @Html.ValidationMessageFor(model => model.CURP, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        Es un CURP valido!
+                    </div>
+                    <div class="invalid-feedback">
+                        Tu CURP no es un CURP valido:(.
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Rol.IdRol, new { @class = "form-label" })
+                    @Html.DropDownListFor(model => model.Rol.IdRol, new SelectList(Model.Rol.Roles, "IdRol", "Nombre"),
+                    "seleccione un Rol", new { @class = "form-control", required = "required", @id = "ddlRol", onchange = "ValidarRol(this, event)", onblur = "ValidarRol(this, event)" })
+                    @Html.ValidationMessageFor(model => model.Rol.IdRol, "", new { @class = "text text-danger" })
+
+                    <div class="valid-feedback">
+                        Correcto!
+                    </div>
+                    <div class="invalid-feedback">
+                        Por favor Selecciona un Rol!
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    @Html.LabelFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado, new { @class = "form-label" })
+                    @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado,
+                   new SelectList(Model.Direccion.Colonia.Municipio.Estado.Estados, "IdEstado", "Nombre"),
+                    "Selecciona un Estado", new { @class = "form-control", @id = "ddlEstado", @onchange = "FillMunicipios()" })
+                </div>
+
+
+
+                @if (Model.Direccion.Colonia.Municipio.Municipios != null)
+                {
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new SelectList(Model.Direccion.Colonia.Municipio.Municipios, "IdMunicipio", "Nombre"),
+                        "Selecciona un Municipio", new { @class = "form-control", @id = "ddlMunicipio", @onchange = "FillColonias()" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new SelectList(string.Empty, "IdMunicipio", "Nombre"),
+                        "Selecciona un Municipio", new { @class = "form-control", @id = "ddlMunicipio", @onchange = "FillColonias()" })
+                    </div>
+                }
+
+                @if (Model.Direccion.Colonia.Colonias != null)
+                {
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Direccion.Colonia.IdColonia, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.Direccion.Colonia.IdColonia, new SelectList(Model.Direccion.Colonia.Colonias, "IdColonia", "Nombre"),
+                        "Selecciona una Colonia", new { @class = "form-control", @id = "ddlColonia" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-md-6">
+                        @Html.LabelFor(model => model.Direccion.Colonia.IdColonia, new { @class = "form-label" })
+                        @Html.DropDownListFor(model => model.Direccion.Colonia.IdColonia, new SelectList(string.Empty, "IdColonia", "Nombre"),
+                        "Selecciona una Colonia", new { @class = "form-control", @id = "ddlColonia" })
+                    </div>
+                }
+
+
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Direccion.Calle, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Direccion.Calle, new { @class = "form-control", onkeypress = "ValidarConParent(input, event)" })
+                    <span hidden></span>
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Direccion.NumeroInterior, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Direccion.NumeroInterior, new { @class = "form-control", onkeypress = "validarSoloNumeros(this, event)" })
+
+                </div>
+
+                <div class="col-md-4">
+                    @Html.LabelFor(model => model.Direccion.NumeroExterior, new { @class = "form-label" })
+                    @Html.TextBoxFor(model => model.Direccion.NumeroExterior, new { @class = "form-control", onkeypress = "validarSoloNumeros(this, event)" })
+                </div>
+
+                @Html.HiddenFor(model => model.ImagenBase64)
+                @if (Model.Imagen != null)
+                {
+
+                    <div class="col-md-6">
+                        <label for="fileNewIssue" class="form-label">Subir archivo</label>
+
+                        <input type="file" name="ImgInputFile" multiple class="form-control" id="fileNewIssue" onchange="CargarArchivo(event)" />
+                        @*<img id="imgInput" width="300" height="200" src="data:image/*;base64,@(Convert.ToBase64String(Model.Imagen))" alt="Imagen de Usuario Predeterminadda" />*@
+                        <img id="imgInput" width="300" height="200" src="data:image/*;base64,@Model.ImagenBase64" />
+                        <span id="lblMessage" style="color: red"></span>
+
+
+
+                    </div>
+                }
+                else
+                {
+
+                    <div class="col-md-6">
+                        <label for="fileNewIssue" class="form-label">Subir archivo</label>
+
+                        <input type="file" name="ImgInputFile" multiple class="form-control" id="fileNewIssue" onchange="CargarArchivo(event)" />
+                        <img id="imgInput" src="~/Content/img/predeterminda.png" alt="Imagen de Usuario Predeterminadda" width="300" height="200" />
+                        <span id="lblMessage" style="color: red"></span>
+
+                    </div>
+                }
+
+
+
+            </div>
+
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a href="@Url.Action("GetAll", "Usuario")" class="btn btn-secondary">Cancelar</a>
+                <input type="submit" class="btn btn-primary" value="Enviar" />
+            </div>
+
+        </div>
+
+
+    }
+</div>
+
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/jqueryval")     @* esto me funciono para mostrar solo los mensajes de cada input*@
+
+
+<script src="~/Scripts/jquery-ui.min.js"></script>
+
+
+<script>
+
+
+    $('#fecha').datepicker({
+        inline: true,
+        dateFormat: "dd/mm/yy",
+        changeMonth: true,
+        changeYear: true
+
+    });
+</script>  @* DATEPICKER *@
+
+<script>
+
+    //PREVIZUALIZAR IMG
+    var CargarArchivo = function (input) {
+
+        var img = input.target.files[0];
+
+        if (!Validar(img.name)) {
+            return 0;
+        }
+
+        var reader = new FileReader()
+
+        reader.onload = function () {
+
+            var output = $('#imgInput')[0];
+
+            output.src = reader.result;
+        }
+        reader.readAsDataURL(img)
+    }
+
+    function Validar(imgName) {
+
+        let extensions = ["jpg", "jpeg", "png"];
+        if (imgName == null) {
+            alert("No se subio tu archivo")
+            return false;
+        }
+        let imgExtensions = imgName.split('.').pop().toLowerCase();
+
+        if (!extensions.includes(imgExtensions)) {
+            alert("No es un archivo valido");
+            return false;
+        }
+        return true;
+    }
+</script>  @* VALIDACIONES DE CARGAR ARCHIVO *@
+
+
+<script>
+
+
+    function FillMunicipios() {
+    var IdEstado = $('#ddlEstado').val();
+    //console.log(IdEstado)
+    $.ajax({
+        url: '@Url.Action("MunicipioGetByIdEstado")',
+        dataType: 'json',
+        method: 'GET',
+        data: {  IdEstado },
+        success: function (resultMunicipio) {
+            //console.log(resultMunicipio);
+
+            if (resultMunicipio.Correct) {
+                $("#ddlMunicipio").empty();
+                $("#ddlMunicipio").append('<option value="">Selecciona un Municipio</option>');
+
+                $.each(resultMunicipio.Objects, function (i, municipio) {
+                    $("#ddlMunicipio").append('<option value="' + municipio.IdMunicipio + '">' + municipio.Nombre + '</option>');
+                });
+
+                $('#ddlColonia').empty();
+                $('#ddlColonia').append('<option value="">Selecciona una Colonia</option>');
+            }
+        },
+        error: function (e) {
+            alert("Ocurrió un error al cargar los municipios: " + e);
+        }
+    });
+}
+
+    function FillColonias() {
+    var IdMunicipio = $('#ddlMunicipio').val();
+    //console.log(IdMunicipio)
+    $.ajax({
+        url: '@Url.Action("ColoniaGetByIdMunicipio")',
+        dataType: 'json',
+        method: 'GET',
+        data: { IdMunicipio },
+        success: function (resultColonia) {
+            //console.log(resultColonia);
+
+            if (resultColonia.Correct) {
+                $("#ddlColonia").empty();
+                $("#ddlColonia").append('<option value="">Selecciona una Colonia</option>');
+
+                $.each(resultColonia.Objects, function (i, colonia) {
+                    $("#ddlColonia").append('<option value="' + colonia.IdColonia + '">' + colonia.Nombre + '</option>');
+                });
+            }
+        },
+        error: function (e) {
+            alert("Ocurrió un error al cargar los municipios: " + e);
+        }
+    });
+}
+
+
+
+
+
+</script>  @* LLENADO DE DDL  *@
+
+<script>
+
+    function validarLetras(input, event) {
+        var regex = /^[a-zA-Z\s]+$/;
+        var letra = event.key;
+
+
+
+        //console.log("KEYPRESS", regex.test(letra))
+        //console.log("BLUR", regex.test(blur))
+
+        if (event.type === "keypress") {
+
+
+            if (regex.test(letra)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+        } else if (event.type === "blur") {
+
+            var valor = $(input).val();
+
+            if (regex.test(valor)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                //event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+
+        }
+
+
+    }
+
+    function validaLetrasConASCII(input, event) {
+
+        var letra = event.key;
+        var letrasASCII = event.keyCode;
+
+        console.log("letra presionada: ", letra);
+        console.log("Codigo ASCCI letra :", letrasASCII);
+        if ((letrasASCII > 64 && letrasASCII < 91) || (letrasASCII > 96 && letrasASCII < 123) || letrasASCII == 32) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+
+    }
+
+    function validaLNumerosConASCII(input, event) {
+
+        var letra = event.key;
+        var letrasASCII = event.keyCode;
+
+        console.log("letra presionada: ", letra);
+        console.log("Codigo ASCCI letra :", letrasASCII);
+        if ((letrasASCII > 47 && letrasASCII < 58)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+
+    }
+    //FIN SOLO LETRAS
+
+
+    //LETRAS Y NUMEROS
+
+    function validarLetrasyNumeros(input, event) {
+        var regex = (/^[a-zA-Z0-9]+$/);
+
+        var char = event.key;
+        if (event.type == "keypress") {
+            if (regex.test(char)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+        } else if (event.type === "blur") {
+
+            var valor = $(input).val();
+
+            if (regex.test(valor)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+
+        }
+
+    }
+
+    //FIN SOLO LETRAS Y NUMEROS
+
+
+    //VALIDAR EMAIL
+
+    function validarEmail(input, event) {
+        var regex = /^[a-zA-Z0-9._-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        var char = input.value;
+        //console.log(char)
+        //console.log(event)
+        //console.log(regex.test(char))
+
+
+        if (regex.test(char)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            //event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+    function ValidarMismoEmail(input, event) {
+        var inputEmail = $('#inputEmail').val();
+        var inputConfirmEmail = $('#inputConfirmEmail').val();
+
+
+        console.log("Valor de input Email : ", inputEmail);
+        console.log("Valor de input Email confirm : ", inputConfirmEmail);
+
+        if (inputEmail === inputConfirmEmail) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+
+    }
+    //FIN EMAIL
+
+    $(document).ready(function () {
+        $("#inputEmail").on('paste', function (e) {
+            e.preventDefault();
+            alert('Esta acción está prohibida');
+        })
+
+        $("#inputEmail").on('copy', function (e) {
+            e.preventDefault();
+            alert('Esta acción está prohibida');
+        })
+    })
+
+    $(document).ready(function () {
+        $("#inputConfirmEmail").on('paste', function (e) {
+            e.preventDefault();
+            alert('Esta acción está prohibida');
+        })
+
+        $("#inputConfirmEmail").on('copy', function (e) {
+            e.preventDefault();
+            alert('Esta acción está prohibida');
+        })
+    })
+
+
+
+
+
+    //VALIDAR CURP
+
+    function ValidarCURP(input, event) {
+
+        var regex = /^([A-Z][AEIOUX][A-Z]{2}\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[HM](?:AS|B[CS]|C[CLMSH]|D[FG]|G[TR]|HG|JC|M[CNS]|N[ETL]|OC|PL|Q[TR]|S[PLR]|T[CSL]|VZ|YN|ZS)[B-DF-HJ-NP-TV-Z]{3}[A-Z\d])(\d)$/;
+
+        var char = input.value.toUpperCase();
+
+
+        //console.log(char)
+        //console.log(regex.test(char))
+
+        if (regex.test(char)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            //event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+    //FIN VALIDAR CURP
+
+    //VALIDAR CELULAR
+
+    function ValidarTelefono(input, event) {
+
+        var regex = /^\d{10}$/;
+        var charCode = input.value;
+
+        //console.log(charCode)
+        //console.log(regex.test(charCode))
+
+        if (regex.test(charCode)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+    function ValidarCelular(input, event) {
+
+        var regex = /^\d{10}$/;
+        var charCode = input.value;
+
+        //console.log(charCode)
+        //console.log(regex.test(charCode))
+
+        if (regex.test(charCode)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+    //FIN VALIDAR CELULAR
+
+
+    function validarSoloNumeros(input, event) {
+
+        var regex = /^[0-9]*$/;
+
+        var char = event.key;
+
+        if (event.type === "keypress") {
+
+            if (regex.test(char)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+        } else if (event.type === "blur") {
+
+            var valor = $(input).val();
+            if (regex.test(valor)) {
+                $(input).removeClass('border border-danger').addClass('is-valid');
+                $(input).addClass('border border-success').removeClass('is-invalid')
+            } else {
+                event.preventDefault();
+                $(input).addClass('border border-danger').removeClass('is-valid');
+                $(input).removeClass('border border-success').addClass('is-invalid');
+            }
+        }
+
+
+    }
+
+
+    function validarCalle(input, event) {
+
+        var regex = /^[A-Za-z0-9\s]+$/g;
+
+        var char = event.key;
+
+        if (event.type === "kerypress") {
+            if (regex.test(char)) {
+                $(input).removeClass('border border-danger')
+                $(input).addClass('border border-success')
+            } else {
+                event.preventDefault();
+                $(input).removeClass('border border-success');
+                $(input).addClass('border border-danger');
+            }
+        } else if (event.type === "blur") {
+
+            var valor = $(input).val();
+
+            if (regex.test(valor)) {
+                $(input).removeClass('border border-danger')
+                $(input).addClass('border border-success')
+            } else {
+                event.preventDefault();
+                $(input).removeClass('border border-success');
+                $(input).addClass('border border-danger');
+            }
+
+        }
+
+
+
+    }
+
+
+    function ValidarConParent(input, event) {
+
+        var padre = $(input).closest('div');
+        var span = padre.find('span');
+
+        const regex = /^[A-Za-z0-9\s]+$/g;
+        var letra = event.key;
+
+        if (regex.test(letra)) {
+            $(input).removeClass("border border-danger").addClass('border border-success');
+            $(span).attr("hidden", "hidden");
+        } else {
+            event.preventDefault();
+            $(span).removeAttr('hidden').text("No se aceptan carcateres especiales.").css("color", "red");
+            $(input).addClass('border border-danger').removeClass('border border-success');
+        }
+    }
+
+
+    function validarPassword(input, event) {
+        var regex = /^[\S]{1,10}$/;
+        var valorActual = input.value;
+        var tecla = event.key;
+
+
+        console.log("Nuevo valor simulado: ", valorActual);
+        console.log("¿Es válido? ", regex.test(tecla));
+
+        if (regex.test(valorActual)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid');
+        } else {
+            event.preventDefault();
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+
+    function validarMismoPassword(input) {
+
+
+        var inputConfirmPassword = $('#inputConfirmPassword').val();
+        var inputPassword = $('#inputPassword').val();
+
+        if (inputPassword === inputConfirmPassword) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+
+    function ValidarRol(drop, event) {
+        var index = drop.selectedIndex;
+        var valor = $(drop).val();
+
+        if (event.type === "change") {
+            if (index !== 0) {
+                $(drop).removeClass('border border-danger is-invalid')
+                    .addClass('border border-success is-valid');
+            } else {
+                $(drop).removeClass('border border-success is-valid')
+                    .addClass('border border-danger is-invalid');
+            }
+        } else if (event.type === "blur") {
+            if (index === 0 || valor === "") {
+                $(drop).removeClass('border border-success is-valid')
+                    .addClass('border border-danger is-invalid');
+            } else {
+                $(drop).removeClass('border border-danger is-invalid')
+                    .addClass('border border-success is-valid');
+            }
+        }
+    }
+
+
+
+    function validarFecha(input, event) {
+
+
+        var regex = /^([1-2][0-9]|3[0-1]|0?[1-9])([-\.\/ ])(1[0-2]|0?[1-9])(\2)([\d]{4}|[\d]{2})$/;
+
+        //const date = new Date();
+        //const [day, month, year] = [date.getDay, date.getMonth, date.getFullYear]
+
+        var valor = $('#fecha').val();
+        if ($(input).val() === "") {
+            event.preventDefault();
+        }
+
+        console.log($(input).val())
+
+        if (regex.test(valor)) {
+            $(input).removeClass('border border-danger').addClass('is-valid');
+            $(input).addClass('border border-success').removeClass('is-invalid')
+        } else {
+            $(input).addClass('border border-danger').removeClass('is-valid');
+            $(input).removeClass('border border-success').addClass('is-invalid');
+        }
+    }
+
+
+</script>  @* VALIDACIONES DE FROMULARIO *@
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+    (function () {
+        'use strict'
+
+        var forms = document.querySelectorAll('.needs-validation')
+
+        // Loop over them and prevent submission
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
